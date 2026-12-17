@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuoteFollow — Never lose a job because you forgot to follow up</title>
+<meta name="description" content="QuoteFollow reminds home-service contractors to follow up on open estimates, with polite messages you approve before sending. Early access for plumbers, HVAC and electricians.">
+<meta property="og:title" content="QuoteFollow — Follow up every estimate, without the mental load">
+<meta property="og:description" content="Import open quotes. Get timed follow-up drafts. Approve and send. Track replies. $39/mo early-access pricing hypothesis.">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#14213d;--muted:#5b6b82;--bg:#f7f9fc;--card:#fff;--line:#dbe4ef;--brand:#f59e0b;--brand2:#14213d;--ok:#0f766e;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(247,249,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.02em}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:22px;font-size:15px;color:var(--muted)}@media(max-width:720px){.nav nav{display:none}}
+.btn{display:inline-block;background:var(--brand);color:#1a1200;font-weight:800;padding:13px 20px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-size:16px;box-shadow:0 6px 18px rgba(245,158,11,.28)}
+.btn:hover{filter:brightness(.97)}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero{padding:72px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}}
+.eyebrow{display:inline-block;background:#fff3d6;color:#92400e;font-weight:700;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid #fde68a}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 16px}
+.lede{font-size:19px;color:var(--muted);max-width:620px;margin:0 0 26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.fine{font-size:13px;color:var(--muted);margin-top:12px}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(20,33,61,.12)}
+.mock h3{margin:0 0 4px;font-size:16px}.mock p{margin:0;color:var(--muted);font-size:14px}
+.quote{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;display:flex;justify-content:space-between;gap:14px}
+.quote b{display:block}.quote small{color:var(--muted)}.pill{font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;height:fit-content;white-space:nowrap}
+.pill.due{background:#fff3d6;color:#92400e}.pill.sent{background:#e0f2f1;color:var(--ok)}.pill.reply{background:#e8eefc;color:#274690}
+.draft{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;padding:14px;margin-top:14px;font-size:14px}
+section{padding:58px 0}h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;line-height:1.12;margin:0 0 12px}.sub{color:var(--muted);font-size:17px;max-width:720px;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.card h3{margin:10px 0 8px}.card p{color:var(--muted);margin:0}
+.num{width:38px;height:38px;border-radius:11px;background:var(--brand2);color:#fff;display:grid;place-items:center;font-weight:900}
+.icon{font-size:26px}
+.price{max-width:520px;margin:0 auto;text-align:center;background:var(--brand2);color:#fff;border-radius:24px;padding:36px 28px}
+.price .amt{font-size:56px;font-weight:900;letter-spacing:-.03em}.price ul{text-align:left;max-width:380px;margin:20px auto;color:#dbe4ef}.price li{margin:8px 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin:10px 0 0}
+.waitlist{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px}@media(max-width:850px){.waitlist{grid-template-columns:1fr}}
+form label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+form .btn{width:100%;margin-top:20px}.hidden{display:none!important}
+footer{padding:34px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;font-size:14px;color:#78350f}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">Quote<span>Follow</span></div>
+  <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#waitlist">Join early access</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Early access · Plumbers · HVAC · Electricians</span>
+      <h1>You already did the hard part. Don’t lose the job by not following up.</h1>
+      <p class="lede">QuoteFollow keeps track of your open estimates and prepares polite follow-up messages at the right time — you approve and send. No more quotes sitting in a truck notebook, inbox, or your head.</p>
+      <div class="cta-row"><a class="btn" href="#waitlist">Get early access</a><a class="btn secondary" href="#how">See how it works</a></div>
+      <p class="fine">Honest note: QuoteFollow is in early access. We’re inviting a small first group of contractors to shape it before a wider launch. No card required to join the waitlist.</p>
+    </div>
+    <div class="mock" aria-label="Example QuoteFollow dashboard">
+      <h3>Open quotes needing follow-up</h3><p>Example view — illustrative only</p>
+      <div class="quote"><div><b>Water heater replacement</b><small>Estimate sent 3 days ago</small></div><span class="pill due">Follow up today</span></div>
+      <div class="quote"><div><b>Panel upgrade</b><small>Follow-up sent yesterday</small></div><span class="pill sent">Sent</span></div>
+      <div class="quote"><div><b>AC system replacement</b><small>Customer replied: “Can we talk Thursday?”</small></div><span class="pill reply">Replied</span></div>
+      <div class="draft"><b>Draft ready for your approval</b><br>“Hi Sarah, just checking in on the estimate we sent Tuesday. Happy to answer questions or adjust the options — would a quick call Thursday help?”<br><br><span class="pill due">Approve &amp; send</span> <span class="pill sent">Edit</span> <span class="pill reply">Snooze</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>The estimate went out. Then the day happened.</h2>
+    <p class="sub">Emergency calls, parts runs, crew questions, invoices. Following up on a quote from three days ago is easy to mean to do — and easy to miss. Meanwhile the homeowner is comparing options and the contractor who checks back in, politely, stays in the conversation.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🧾</div><h3>Open quotes get buried</h3><p>Estimates live across texts, email, paper, and estimating tools. Nothing tells you which ones are going quiet.</p></div>
+      <div class="card"><div class="icon">⏰</div><h3>Timing is guesswork</h3><p>Too soon feels pushy. Too late and the job is booked with someone else. A simple cadence removes the daily decision.</p></div>
+      <div class="card"><div class="icon">✍️</div><h3>Writing it is friction</h3><p>After a full day on the tools, composing the perfect check-in is the last thing you want to do. A ready draft changes that.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How QuoteFollow works</h2>
+    <p class="sub">Built to sit alongside how you already quote — not replace your estimating, invoicing, or CRM.</p>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Add your open quotes</h3><p>Import or enter the estimates you’re waiting on: customer, job, amount if you want, and when you sent it.</p></div>
+      <div class="card"><div class="num">2</div><h3>Approve timed follow-ups</h3><p>QuoteFollow schedules polite check-ins and drafts each message. You review, tweak the tone, and send — nothing goes out without your approval.</p></div>
+      <div class="card"><div class="num">3</div><h3>Track replies, close the loop</h3><p>See who replied, who needs another nudge, and who’s booked or passed — so no open quote is forgotten.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 style="text-align:center">Simple pricing</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">One recovered job can cover a long stretch of follow-ups. Final early-access terms will be confirmed before anyone is charged.</p>
+    <div class="price">
+      <div>Early-access plan</div>
+      <div class="amt">$39<span style="font-size:20px;font-weight:600">/mo</span></div>
+      <div>Price hypothesis for the first cohort — help us validate it.</div>
+      <ul>
+        <li>Unlimited open-quote tracking for one business</li>
+        <li>Auto-scheduled follow-up drafts you approve</li>
+        <li>Reply tracking and snooze / won / lost status</li>
+        <li>Templates for plumbing, HVAC &amp; electrical jobs</li>
+        <li>Cancel anytime; no long-term contract planned</li>
+      </ul>
+      <a class="btn" href="#waitlist">Join the waitlist</a>
+      <p style="color:#b9c6da;font-size:13px">No payment today. Joining the waitlist does not commit you to buy.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Questions, answered straight</h2>
+    <p class="sub">We’d rather be clear about what this is — and isn’t — than oversell it.</p>
+    <details><summary>Is QuoteFollow live yet?</summary><p>It’s in early access. We’re collecting a first group of US home-service contractors, learning how they quote today, and onboarding in small batches so feedback actually shapes the product.</p></details>
+    <details><summary>Does it send messages automatically?</summary><p>No — by design. QuoteFollow schedules and drafts the follow-up; you approve (and can edit) before anything is sent. Your name is on the message, so you stay in control.</p></details>
+    <details><summary>Do I need to replace my current tools?</summary><p>No. QuoteFollow is focused on one job: following up open estimates. Keep your estimating, invoicing, and scheduling tools. Early access starts with simple import/entry of open quotes.</p></details>
+    <details><summary>Who is it for?</summary><p>Owner-operated and small-team plumbers, HVAC companies, and electricians in the US who send estimates and know some go quiet simply because nobody followed up.</p></details>
+    <details><summary>What will it cost?</summary><p>Our working hypothesis is $39/month for one business. Early-access members will hear final pricing before any charge, and joining the waitlist costs nothing.</p></details>
+    <details><summary>What happens after I join the waitlist?</summary><p>We’ll email you when a spot opens and may ask a couple of short questions about how you follow up today. No spam, no selling your details.</p></details>
+  </section>
+
+  <section id="waitlist">
+    <div class="waitlist">
+      <div>
+        <h2>Join the early-access waitlist</h2>
+        <p class="sub">Tell us a little about your business. We’re especially looking for owners who send several estimates a week and want a calmer way to follow up.</p>
+        <div class="notice"><b>Early access, honestly:</b> spots will open in small batches. If we’re not a fit yet, we’ll say so rather than string you along.</div>
+      </div>
+      <!-- Replace 461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0 with the real Web3Forms access key before publishing. -->
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0">
+        <input type="hidden" name="subject" value="New QuoteFollow waitlist signup">
+        <input type="hidden" name="from_name" value="QuoteFollow Waitlist">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+        <label for="name">Your name</label>
+        <input id="name" name="name" required autocomplete="name" placeholder="e.g. Alex Morgan">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@yourcompany.com">
+        <label for="business">Business name</label>
+        <input id="business" name="business" required autocomplete="organization" placeholder="e.g. Morgan Plumbing">
+        <label for="trade">Trade</label>
+        <select id="trade" name="trade" required>
+          <option value="">Select your trade…</option><option>Plumbing</option><option>HVAC</option><option>Electrical</option><option>Other home service</option>
+        </select>
+        <label for="city">City &amp; state</label>
+        <input id="city" name="city_state" placeholder="e.g. Austin, TX">
+        <label for="quotes">Roughly how many estimates do you send per week?</label>
+        <select id="quotes" name="estimates_per_week">
+          <option value="">Select…</option><option>1–5</option><option>6–15</option><option>16–30</option><option>30+</option>
+        </select>
+        <label for="pain">What happens to quotes you don’t hear back on? (optional)</label>
+        <textarea id="pain" name="followup_pain" rows="3" placeholder="We try to call, but busy weeks…"></textarea>
+        <button class="btn" type="submit">Request early access</button>
+        <p class="fine">No card, no commitment. We’ll only use this to contact you about QuoteFollow early access.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">QuoteFollow — early-access follow-up reminders for home-service contractors. This page describes a product in development; features and pricing may change before launch.</div></footer>
+</body>
+</html>
