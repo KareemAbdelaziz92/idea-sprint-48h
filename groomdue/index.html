@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroomDue — Bring regular dogs back before the coat — and the slot — is lost</title>
+<meta name="description" content="GroomDue tracks when each dog is due for its next groom and drafts a friendly rebooking message you approve. Early access for independent US pet groomers.">
+<meta property="og:title" content="GroomDue — Bring regular dogs back before the coat — and the slot — is lost">
+<meta property="og:description" content="GroomDue tracks when each dog is due for its next groom and drafts a friendly rebooking message you approve. Early access for independent US pet groomers.">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#14213d;--muted:#5b6b82;--bg:#f7f9fc;--card:#fff;--line:#dbe4ef;--brand:#f59e0b;--brand2:#14213d;--ok:#0f766e;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(247,249,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.02em}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:22px;font-size:15px;color:var(--muted)}@media(max-width:720px){.nav nav{display:none}}
+.btn{display:inline-block;background:var(--brand);color:#1a1200;font-weight:800;padding:13px 20px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-size:16px;box-shadow:0 6px 18px rgba(245,158,11,.28)}
+.btn:hover{filter:brightness(.97)}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero{padding:72px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}}
+.eyebrow{display:inline-block;background:#fff3d6;color:#92400e;font-weight:700;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid #fde68a}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 16px}
+.lede{font-size:19px;color:var(--muted);max-width:620px;margin:0 0 26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.fine{font-size:13px;color:var(--muted);margin-top:12px}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(20,33,61,.12)}
+.mock h3{margin:0 0 4px;font-size:16px}.mock p{margin:0;color:var(--muted);font-size:14px}
+.quote{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;display:flex;justify-content:space-between;gap:14px}
+.quote b{display:block}.quote small{color:var(--muted)}.pill{font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;height:fit-content;white-space:nowrap}
+.pill.due{background:#fff3d6;color:#92400e}.pill.sent{background:#e0f2f1;color:var(--ok)}.pill.reply{background:#e8eefc;color:#274690}
+.draft{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;padding:14px;margin-top:14px;font-size:14px}
+section{padding:58px 0}h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;line-height:1.12;margin:0 0 12px}.sub{color:var(--muted);font-size:17px;max-width:720px;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.card h3{margin:10px 0 8px}.card p{color:var(--muted);margin:0}
+.num{width:38px;height:38px;border-radius:11px;background:var(--brand2);color:#fff;display:grid;place-items:center;font-weight:900}
+.icon{font-size:26px}
+.price{max-width:520px;margin:0 auto;text-align:center;background:var(--brand2);color:#fff;border-radius:24px;padding:36px 28px}
+.price .amt{font-size:56px;font-weight:900;letter-spacing:-.03em}.price ul{text-align:left;max-width:380px;margin:20px auto;color:#dbe4ef}.price li{margin:8px 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin:10px 0 0}
+.waitlist{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px}@media(max-width:850px){.waitlist{grid-template-columns:1fr}}
+form label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+form .btn{width:100%;margin-top:20px}.hidden{display:none!important}
+footer{padding:34px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;font-size:14px;color:#78350f}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">Groom<span>Due</span></div>
+  <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#waitlist">Join early access</a>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Early access · Independent pet groomers · Salons & mobile</span>
+      <h1>Your regulars aren't gone. They're just overdue — and nobody told them.</h1>
+      <p class="lede">Most dogs need grooming every 4–8 weeks, but owners forget until the coat is matted and they book whoever has an opening. GroomDue watches each dog's due date and prepares a personal rebooking message — you approve and send.</p>
+      <div class="cta-row"><a class="btn" href="#waitlist">Get early access</a><a class="btn secondary" href="#how">See how it works</a></div>
+      <p class="fine">Honest note: GroomDue is in early access — not a finished product yet. We're inviting a small first group of US owners to shape it before a wider launch. No card required to join the waitlist.</p>
+    </div>
+    <div class="mock" aria-label="Example GroomDue view">
+      <h3>Dogs due this week</h3><p>Example view — illustrative only</p>
+      <div class="quote"><div><b>Bella — doodle, 6-week cycle</b><small>Last groom 6 weeks ago · no next booking</small></div><span class="pill due">Due now</span></div><div class="quote"><div><b>Max — schnauzer, 5-week cycle</b><small>Rebooking message sent yesterday</small></div><span class="pill sent">Sent</span></div><div class="quote"><div><b>Ruby — spaniel, 8-week cycle</b><small>Owner replied: “Friday morning works!”</small></div><span class="pill reply">Replied</span></div>
+      <div class="draft"><b>Draft ready for your approval</b><br>“Hi Dana, Bella's looking due for her next groom — she's on about a 6-week cycle and we're at week 6. I have Thursday 10am or Friday 1pm open. Want me to hold one?”<br><br><span class="pill due">Approve &amp; send</span> <span class="pill sent">Edit</span> <span class="pill reply">Snooze</span></div>
+    </div>
+  </div>
+  <section>
+    <h2>The schedule has gaps. The regulars have mats. Both were preventable.</h2>
+    <p class="sub">A dog who drifts two weeks past due is harder to groom, more likely to need a shave-down the owner didn't want, and one busy Saturday away from trying the salon down the road. The fix isn't more new clients — it's never letting a regular go quiet.</p>
+    <div class="grid"><div class="card"><div class="icon">📅</div><h3>Due dates live in your head</h3><p>Last-visit dates sit in booking software, texts, and memory. Nothing surfaces the 15 dogs who are due this week with nothing booked.</p></div><div class="card"><div class="icon">🐩</div><h3>Overdue = harder, unhappier grooms</h3><p>Matted coats, longer appointments, upset owners. A timely nudge keeps dogs on cycle and grooms predictable.</p></div><div class="card"><div class="icon">💸</div><h3>Empty slots, full waitlist — wrong week</h3><p>Quiet Tuesdays, then a rush of overdue dogs all at once. Steady rebooking smooths the whole calendar.</p></div></div>
+  </section>
+  <section id="how">
+    <h2>How GroomDue works</h2>
+    <p class="sub">Built to sit alongside your booking tool — not replace it. GroomDue only does the due-date watching and the rebooking nudge.</p>
+    <div class="grid"><div class="card"><div class="num">1</div><h3>Add your regulars</h3><p>Import or enter each dog, owner, breed/coat, last groom date, and their usual cycle (4, 6, 8 weeks — your call per dog).</p></div><div class="card"><div class="num">2</div><h3>Approve due-date nudges</h3><p>When a dog comes due with no booking, GroomDue drafts a friendly message with your real open slots. You review, tweak, send — nothing goes out automatically.</p></div><div class="card"><div class="num">3</div><h3>Track replies, fill the week</h3><p>See who's booked, who snoozed, and who's gone quiet — so gaps get offered to due regulars before they become lost clients.</p></div></div>
+  </section>
+  <section id="pricing">
+    <h2 style="text-align:center">Simple pricing</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">One recovered regular, kept on cycle, covers months of nudges. Final early-access terms confirmed before anyone is charged.</p>
+    <div class="price">
+      <div>Early-access plan</div>
+      <div class="amt">$29<span style="font-size:20px;font-weight:600">/mo</span></div>
+      <div>Price hypothesis for the first cohort — help us validate it.</div>
+      <ul><li>Unlimited regulars for one salon / mobile groomer</li><li>Per-dog grooming cycle (4–10 weeks)</li><li>Rebooking drafts you approve before sending</li><li>Due-this-week list + reply tracking</li><li>Cancel anytime; no long-term contract planned</li></ul>
+      <a class="btn" href="#waitlist">Join the waitlist</a>
+      <p style="color:#b9c6da;font-size:13px">No payment today. Joining the waitlist does not commit you to buy.</p>
+    </div>
+  </section>
+  <section id="faq" class="faq">
+    <h2>Questions, answered straight</h2>
+    <p class="sub">We'd rather be clear about what this is — and isn't — than oversell it.</p>
+    <details><summary>Is GroomDue live yet?</summary><p>It's in early access. We're collecting a first group of US independent groomers, learning how they rebook today, and onboarding in small batches.</p></details><details><summary>Does it message clients automatically?</summary><p>No — by design. GroomDue drafts the rebooking message; you approve (and can edit) before anything sends. Your name is on it, so you stay in control.</p></details><details><summary>Do I need to replace my booking software?</summary><p>No. Keep MoeGo, DaySmart, Square, or your paper book. Early access starts with simple import/entry of regulars and last-groom dates.</p></details><details><summary>Who is it for?</summary><p>Owner-operated salons and mobile groomers in the US whose regulars drift overdue between visits.</p></details><details><summary>What will it cost?</summary><p>Working hypothesis: $29/month for one business. Early-access members hear final pricing before any charge; the waitlist is free.</p></details><details><summary>What happens after I join?</summary><p>We'll email when a spot opens and may ask how you rebook regulars today. No spam, no selling your details.</p></details>
+  </section>
+  <section id="waitlist">
+    <div class="waitlist">
+      <div>
+        <h2>Join the early-access waitlist</h2>
+        <p class="sub">Tell us about your salon. We're especially looking for groomers with 50+ regulars who know some are overdue right now.</p>
+        <div class="notice"><b>Early access, honestly:</b> spots will open in small batches. If we're not a fit yet, we'll say so rather than string you along.</div>
+      </div>
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0">
+        <input type="hidden" name="subject" value="New GroomDue waitlist signup">
+        <input type="hidden" name="from_name" value="GroomDue Waitlist">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+        <label for="name">Your name</label>
+        <input id="name" name="name" required autocomplete="name" placeholder="e.g. Alex Morgan">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.com">
+        <label for="business">Business name</label>
+        <input id="business" name="business" required autocomplete="organization" placeholder="e.g. Happy Paws Grooming">
+        <label for="type">Salon or mobile?</label>
+        <select id="type" name="business_type" required><option value="">Select…</option><option>Salon</option><option>Mobile</option><option>Both</option></select>
+        <label for="regulars">Roughly how many regular dogs?</label>
+        <select id="regulars" name="regulars"><option value="">Select…</option><option>Under 50</option><option>50–150</option><option>150–300</option><option>300+</option></select>
+        <label for="city">City &amp; state</label>
+        <input id="city" name="city_state" placeholder="e.g. Austin, TX">
+        <label for="pain">How do you currently get overdue regulars rebooked? (optional)</label>
+        <textarea id="pain" name="pain" rows="3" placeholder="We text when we notice a gap, but busy weeks…"></textarea>
+        <button class="btn" type="submit">Request early access</button>
+        <p class="fine">No card, no commitment. We'll only use this to contact you about GroomDue early access.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">GroomDue — early-access tool in development for US owner-operated businesses. Features and pricing may change before launch.</div></footer>
+</body>
+</html>
