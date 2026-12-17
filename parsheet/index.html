@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParSheet — The weekly supplier order, built from what's actually low</title>
+<meta name="description" content="ParSheet turns a 2-minute stock count into a ready-to-send supplier order for independent cafes and bakeries. Early access for US owner-operators.">
+<meta property="og:title" content="ParSheet — The weekly supplier order, built from what's actually low">
+<meta property="og:description" content="ParSheet turns a 2-minute stock count into a ready-to-send supplier order for independent cafes and bakeries. Early access for US owner-operators.">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#14213d;--muted:#5b6b82;--bg:#f7f9fc;--card:#fff;--line:#dbe4ef;--brand:#f59e0b;--brand2:#14213d;--ok:#0f766e;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(247,249,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.02em}.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:22px;font-size:15px;color:var(--muted)}@media(max-width:720px){.nav nav{display:none}}
+.btn{display:inline-block;background:var(--brand);color:#1a1200;font-weight:800;padding:13px 20px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-size:16px;box-shadow:0 6px 18px rgba(245,158,11,.28)}
+.btn:hover{filter:brightness(.97)}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hero{padding:72px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}}
+.eyebrow{display:inline-block;background:#fff3d6;color:#92400e;font-weight:700;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid #fde68a}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.02;letter-spacing:-.035em;margin:18px 0 16px}
+.lede{font-size:19px;color:var(--muted);max-width:620px;margin:0 0 26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.fine{font-size:13px;color:var(--muted);margin-top:12px}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(20,33,61,.12)}
+.mock h3{margin:0 0 4px;font-size:16px}.mock p{margin:0;color:var(--muted);font-size:14px}
+.quote{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;display:flex;justify-content:space-between;gap:14px}
+.quote b{display:block}.quote small{color:var(--muted)}.pill{font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px;height:fit-content;white-space:nowrap}
+.pill.due{background:#fff3d6;color:#92400e}.pill.sent{background:#e0f2f1;color:var(--ok)}.pill.reply{background:#e8eefc;color:#274690}
+.draft{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;padding:14px;margin-top:14px;font-size:14px}
+section{padding:58px 0}h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.025em;line-height:1.12;margin:0 0 12px}.sub{color:var(--muted);font-size:17px;max-width:720px;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.card h3{margin:10px 0 8px}.card p{color:var(--muted);margin:0}
+.num{width:38px;height:38px;border-radius:11px;background:var(--brand2);color:#fff;display:grid;place-items:center;font-weight:900}
+.icon{font-size:26px}
+.price{max-width:520px;margin:0 auto;text-align:center;background:var(--brand2);color:#fff;border-radius:24px;padding:36px 28px}
+.price .amt{font-size:56px;font-weight:900;letter-spacing:-.03em}.price ul{text-align:left;max-width:380px;margin:20px auto;color:#dbe4ef}.price li{margin:8px 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin:10px 0 0}
+.waitlist{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px}@media(max-width:850px){.waitlist{grid-template-columns:1fr}}
+form label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+form .btn{width:100%;margin-top:20px}.hidden{display:none!important}
+footer{padding:34px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;font-size:14px;color:#78350f}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">Par<span>Sheet</span></div>
+  <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#waitlist">Join early access</a>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Early access · Independent cafés & bakeries</span>
+      <h1>Running out of oat milk on Saturday is not a staffing problem. It's an ordering problem.</h1>
+      <p class="lede">ParSheet keeps your par levels for the 30–80 items that actually matter. Do a 2-minute count, and it builds the order — grouped by supplier, ready for you to approve and send. No clipboard, no guessing, no emergency store run.</p>
+      <div class="cta-row"><a class="btn" href="#waitlist">Get early access</a><a class="btn secondary" href="#how">See how it works</a></div>
+      <p class="fine">Honest note: ParSheet is in early access — not a finished product yet. We're inviting a small first group of US owners to shape it before a wider launch. No card required to join the waitlist.</p>
+    </div>
+    <div class="mock" aria-label="Example ParSheet view">
+      <h3>This week's order — draft</h3><p>Example view — illustrative only</p>
+      <div class="quote"><div><b>Oat milk · 2 left, par 8</b><small>Order 6 · Dairy supplier</small></div><span class="pill due">Below par</span></div><div class="quote"><div><b>Croissant butter · 9 left, par 6</b><small>Skip this week</small></div><span class="pill sent">OK</span></div><div class="quote"><div><b>12oz cups · 1 sleeve, par 4</b><small>Order 3 · Paper supplier</small></div><span class="pill reply">Below par</span></div>
+      <div class="draft"><b>Order ready for your approval</b><br>“Hi Mike — this week's order: 6× oat milk cases, 3× 12oz cup sleeves, 2× vanilla syrup. Delivery Thursday if possible. Thanks!” — grouped per supplier, you approve each one.<br><br><span class="pill due">Approve &amp; send</span> <span class="pill sent">Edit</span> <span class="pill reply">Snooze</span></div>
+    </div>
+  </div>
+  <section>
+    <h2>Every week: too much of one thing, out of another, cash in the storeroom.</h2>
+    <p class="sub">Ordering from memory at 10pm after close means stockouts that lose sales, over-ordering that ties up cash and expires, and a manager texting photos of shelves. The order itself takes five minutes — knowing what to order is the hard part.</p>
+    <div class="grid"><div class="card"><div class="icon">🥛</div><h3>Stockouts lose the sale</h3><p>One missing staple and the drink, sandwich, or bake doesn't sell — or staff improvise and quality slips.</p></div><div class="card"><div class="icon">🗑️</div><h3>Over-ordering expires</h3><p>Perishables ordered 'to be safe' become waste. Without par levels, every order is a fresh guess.</p></div><div class="card"><div class="icon">📋</div><h3>The clipboard nobody trusts</h3><p>Counts on paper, in texts, in someone's head. When the owner is away, ordering falls apart.</p></div></div>
+  </section>
+  <section id="how">
+    <h2>How ParSheet works</h2>
+    <p class="sub">ParSheet is not a full inventory/POS system. It does one job: par levels → count → supplier order you approve.</p>
+    <div class="grid"><div class="card"><div class="num">1</div><h3>Set pars once</h3><p>List your key items, par level for each, and which supplier they come from. Start with the 30 that hurt when they're missing.</p></div><div class="card"><div class="num">2</div><h3>Count in 2 minutes</h3><p>Walk the shelves with your phone and tap what's left. ParSheet flags everything below par — no spreadsheet.</p></div><div class="card"><div class="num">3</div><h3>Approve & send the order</h3><p>Get a clean order grouped by supplier, ready to text/email your rep. You approve every order; nothing is sent automatically.</p></div></div>
+  </section>
+  <section id="pricing">
+    <h2 style="text-align:center">Simple pricing</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">One avoided stockout weekend — or one case of waste not ordered — covers the month. Final terms confirmed before any charge.</p>
+    <div class="price">
+      <div>Early-access plan</div>
+      <div class="amt">$29<span style="font-size:20px;font-weight:600">/mo</span></div>
+      <div>Price hypothesis for the first cohort — help us validate it.</div>
+      <ul><li>Par levels for up to 200 items, one location</li><li>2-minute phone stock count</li><li>Orders grouped by supplier, you approve</li><li>Order history so next week starts smarter</li><li>Cancel anytime; no long-term contract planned</li></ul>
+      <a class="btn" href="#waitlist">Join the waitlist</a>
+      <p style="color:#b9c6da;font-size:13px">No payment today. Joining the waitlist does not commit you to buy.</p>
+    </div>
+  </section>
+  <section id="faq" class="faq">
+    <h2>Questions, answered straight</h2>
+    <p class="sub">We'd rather be clear about what this is — and isn't — than oversell it.</p>
+    <details><summary>Is ParSheet live yet?</summary><p>It's in early access. We're collecting a first group of US independent cafés/bakeries and onboarding in small batches so feedback shapes it.</p></details><details><summary>Does it order automatically?</summary><p>No. ParSheet drafts the order from your count; you approve and send it to your supplier your usual way.</p></details><details><summary>Do I need to replace my POS or accounting?</summary><p>No. ParSheet sits alongside them and only handles par levels, counts, and the weekly order draft.</p></details><details><summary>Who is it for?</summary><p>Owner-operated cafés, bakeries, and small delis ordering weekly from 2–6 suppliers, currently by memory, clipboard, or texts.</p></details><details><summary>What will it cost?</summary><p>Working hypothesis: $29/month for one location. Final pricing confirmed before any charge; waitlist is free.</p></details><details><summary>What happens after I join?</summary><p>We'll email when a spot opens and may ask how you order today. No spam, no selling your details.</p></details>
+  </section>
+  <section id="waitlist">
+    <div class="waitlist">
+      <div>
+        <h2>Join the early-access waitlist</h2>
+        <p class="sub">Tell us about your café or bakery. Especially looking for owners who do the weekly order themselves, late, from memory.</p>
+        <div class="notice"><b>Early access, honestly:</b> spots will open in small batches. If we're not a fit yet, we'll say so rather than string you along.</div>
+      </div>
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0">
+        <input type="hidden" name="subject" value="New ParSheet waitlist signup">
+        <input type="hidden" name="from_name" value="ParSheet Waitlist">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+        <label for="name">Your name</label>
+        <input id="name" name="name" required autocomplete="name" placeholder="e.g. Alex Morgan">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.com">
+        <label for="business">Business name</label>
+        <input id="business" name="business" required autocomplete="organization" placeholder="e.g. Sunrise Café & Bakery">
+        <label for="type">Business type</label>
+        <select id="type" name="business_type" required><option value="">Select…</option><option>Café / coffee shop</option><option>Bakery</option><option>Café + bakery</option><option>Deli / small restaurant</option></select>
+        <label for="suppliers">How many suppliers do you order from weekly?</label>
+        <select id="suppliers" name="suppliers"><option value="">Select…</option><option>1–2</option><option>3–4</option><option>5–6</option><option>7+</option></select>
+        <label for="city">City &amp; state</label>
+        <input id="city" name="city_state" placeholder="e.g. Golden, CO">
+        <label for="pain">How do you build the weekly order today? (optional)</label>
+        <textarea id="pain" name="pain" rows="3" placeholder="Clipboard + memory on Sunday night, and we still run out of…"></textarea>
+        <button class="btn" type="submit">Request early access</button>
+        <p class="fine">No card, no commitment. We'll only use this to contact you about ParSheet early access.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">ParSheet — early-access tool in development for US owner-operated businesses. Features and pricing may change before launch.</div></footer>
+</body>
+</html>
