@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShiftCover — Shift swaps without the group-chat chaos</title>
+<meta name="description" content="ShiftCover is a simple shift-swap board for small cafes, restaurants and retail teams. Staff post swaps, managers approve in one tap. Early access — join the waitlist.">
+<style>
+:root{--ink:#17201b;--mut:#5c6a61;--bg:#f7f5ef;--card:#fff;--acc:#0f766e;--acc2:#f59e0b;--line:#e5e0d3;--r:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--acc)} .wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}.logo{font-weight:900;font-size:24px;letter-spacing:-.5px}.logo span{color:var(--acc)}
+.pill{display:inline-block;background:#e6f4f1;color:var(--acc);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.btn{display:inline-block;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:12px;border:0;cursor:pointer;font-size:16px}.btn:hover{background:#0b5f59}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:48px 0 64px}
+h1{font-size:clamp(38px,5.5vw,62px);line-height:1.02;letter-spacing:-1.5px;margin:16px 0}h2{font-size:clamp(28px,3.5vw,40px);letter-spacing:-.8px;line-height:1.1;margin:0 0 12px}h3{margin:0 0 8px}
+.lead{font-size:19px;color:var(--mut);max-width:34em}.small{font-size:14px;color:var(--mut)}
+.board{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(23,32,27,.12)}
+.board h4{margin:0 0 4px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:#fffdf7}
+.tag{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:#fef3c7;color:#92400e}.tag.ok{background:#dcfce7;color:#166534}.tag.wait{background:#e0f2fe;color:#075985}
+.approve{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:800}
+section{padding:56px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}.num{width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:14px}
+.price{font-size:52px;font-weight:900;letter-spacing:-1.5px}.price small{font-size:17px;color:var(--mut);font-weight:600}
+ul{padding-left:20px}details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px}summary{font-weight:800;cursor:pointer}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px}
+label{font-weight:700;font-size:14px}input,select,textarea{width:100%;padding:13px;border:1px solid #cfd6cf;border-radius:11px;font:inherit;margin-top:6px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}footer{padding:36px 0 56px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:820px){.hero,.grid,.two{grid-template-columns:1fr}.hero{padding-top:24px}}
+</style></head><body><div class="wrap">
+<header><div class="logo">Shift<span>Cover</span></div><a class="btn" href="#waitlist">Join the waitlist</a></header>
+
+<div class="hero"><div>
+<span class="pill">Early access · For teams of 5–30</span>
+<h1>Shift swaps without the group-chat chaos.</h1>
+<p class="lead">Staff post the shift they need covered. A teammate claims it. You approve in one tap. No buried messages, no “wait — who’s actually working Saturday?”</p>
+<p><a class="btn" href="#waitlist">Get early access</a></p>
+<p class="small">Honest note: ShiftCover is in early access and not launched yet. We’re inviting a small first group of cafes, restaurants and retail shops to shape it. Joining the waitlist is free and charges nothing.</p>
+</div>
+<div class="board" aria-label="Illustrative ShiftCover board">
+<h4>Saturday cover board</h4><div class="small">Illustrative example — not a live customer board</div>
+<div class="row"><div><strong>Sat 9am–3pm · Barista</strong><br><span class="small">Posted by Maya → claimed by Jordan</span></div><span class="tag wait">Needs approval</span></div>
+<div class="row"><div><strong>Sat 4–10pm · Kitchen</strong><br><span class="small">Posted by Sam → claimed by Alex</span></div><button class="approve" type="button">Approve ✓</button></div>
+<div class="row"><div><strong>Sun 8am–2pm · Front counter</strong><br><span class="small">Covered by Priya · everyone notified</span></div><span class="tag ok">Approved</span></div>
+</div></div>
+
+<section><h2>The 9pm message you know too well</h2>
+<p class="lead">“Can anyone cover my Saturday?” — then 40 messages, two side conversations, and you still don’t know if it’s covered.</p>
+<div class="grid">
+<div class="card"><h3>Requests get buried</h3><p>Swap requests disappear under memes, schedule photos and “ok” replies. Nobody knows what’s still open.</p></div>
+<div class="card"><h3>You become the switchboard</h3><p>Every swap routes through the owner or manager — texts, calls, and last-minute scrambles included.</p></div>
+<div class="card"><h3>Nobody’s sure who agreed</h3><p>“I thought you had it” is how a Saturday shift ends up with no one on it. There’s no single record.</p></div>
+</div></section>
+
+<section><h2>How it works</h2><p class="lead">One board for your location. That’s the whole idea.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Staff post a swap</h3><p>Date, time and role go on the board — visible to the whole team, not buried in a chat thread.</p></div>
+<div class="card"><div class="num">2</div><h3>A teammate claims it</h3><p>Anyone qualified can pick it up. Open shifts stay clearly marked until someone does.</p></div>
+<div class="card"><div class="num">3</div><h3>You approve in one tap</h3><p>Nothing changes until you say yes. Once approved, both people get a clear confirmation.</p></div>
+</div>
+<p class="small" style="margin-top:18px">Designed for small cafes, restaurants and retail shops with 5–30 staff — teams too small for enterprise scheduling suites, too busy for group-chat roulette.</p></section>
+
+<section><h2>Simple pricing</h2>
+<div class="grid"><div class="card" style="grid-column:span 1">
+<h3>Per location</h3><div class="price">$19<small> / month</small></div>
+<ul><li>One location, your whole team</li><li>Unlimited swap posts &amp; claims</li><li>One-tap manager approval</li><li>Clear record of every approved swap</li></ul>
+<p class="small">Planned launch price. Waitlist members pay nothing now, and we’ll confirm final pricing before anyone is charged. No card required to join.</p>
+</div>
+<div class="card"><h3>What it isn’t</h3><p>ShiftCover is not payroll, not time-clocking, and not a full rota builder. It does one job — swaps and cover — so your team actually uses it.</p></div>
+<div class="card"><h3>Built with first locations</h3><p>Early-access shops get a direct say in what ships first: notifications, roles, and how approvals should work on a busy floor.</p></div>
+</div></section>
+
+<section><h2>Questions</h2>
+<details><summary>Is ShiftCover live yet?</summary><p>Not yet — this is an early-access waitlist. We’re opening it to a small first group of locations, then widening from there. Joining now reserves your place and helps us prioritise.</p></details>
+<details><summary>Who is it for?</summary><p>Small cafes, restaurants and retail shops with roughly 5–30 staff who currently arrange swaps in a group chat or by texting the manager.</p></details>
+<details><summary>Do staff need to install an app?</summary><p>The goal is the lowest-friction option your team will actually open — we’re confirming the exact format (web link vs. app) with early-access locations.</p></details>
+<details><summary>Can a swap happen without my approval?</summary><p>No. That’s the point: staff arrange the cover, but the manager’s one-tap approval is what makes it official.</p></details>
+<details><summary>What does it cost?</summary><p>Planned pricing is $19/month per location. The waitlist is free, no card is taken, and nothing is charged without your confirmation at launch.</p></details>
+<details><summary>I run more than one location. Can I join?</summary><p>Yes — tell us in the form. Pricing is per location, and early access will start with one location per business so we can learn fast.</p></details>
+</section>
+
+<section id="waitlist"><h2>Join the early-access waitlist</h2>
+<p class="lead">Tell us about your shop. If swaps currently live in a group chat, you’re exactly who we’re building for.</p>
+<form action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="461bb828-e3f5-4b2d-a6e5-f8beaeff8bf0">
+<input type="hidden" name="subject" value="New ShiftCover waitlist signup">
+<input type="hidden" name="from_name" value="ShiftCover waitlist">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+<div class="two">
+<div><label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Alex Rivera"></label></div>
+<div><label>Work email<input type="email" name="email" required autocomplete="email" placeholder="you@yourcafe.com"></label></div>
+</div>
+<div class="two">
+<div><label>Business name<input name="business" required placeholder="Cafe / restaurant / shop name"></label></div>
+<div><label>City &amp; country<input name="city" required placeholder="e.g. Austin, US"></label></div>
+</div>
+<div class="two">
+<div><label>Business type<select name="business_type"><option>Cafe / coffee shop</option><option>Restaurant</option><option>Retail</option><option>Other</option></select></label></div>
+<div><label>Team size<select name="team_size"><option>5–10 staff</option><option>11–20 staff</option><option>21–30 staff</option><option>More than 30</option><option>Fewer than 5</option></select></label></div>
+</div>
+<div><label>How do swaps work today? <span class="small">(optional)</span><textarea name="current_process" rows="3" placeholder="Group chat, texting the manager, paper rota… and what goes wrong"></textarea></label></div>
+<button class="btn" type="submit">Join the waitlist — free</button>
+<p class="small">No card, no charge, no spam. One email when your early-access spot opens, and you can opt out any time.</p>
+</form></section>
+
+<footer>ShiftCover · Early access · $19/mo per location at launch · Staff post swaps, managers approve in one tap.</footer>
+</div></body></html>
