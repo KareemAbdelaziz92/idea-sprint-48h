@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free bakery order calculator | ParSheet</title><meta name="description" content="Calculate how many cases to order using target stock, on-hand stock, incoming deliveries, and case size. Free to use without an account.">
+<style>
+:root{color-scheme:light;--ink:#26261f;--muted:#56594c;--green:#315345;--cream:#f8f5ed;--line:#dfdbd0}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}.wrap{max-width:850px;margin:auto;padding:30px 20px 50px}h1{font:700 clamp(32px,6vw,53px)/1.05 Georgia,serif;margin:24px 0 16px}h2{font-size:20px;margin:0 0 10px}.eyebrow{color:var(--green);font-size:13px;font-weight:800;letter-spacing:.12em}.lead{max-width:580px;color:var(--muted);margin:0 0 25px}.card{background:white;border:1px solid var(--line);padding:20px;border-radius:18px;margin:15px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}label{display:block;font-size:13px;font-weight:700}input{width:100%;min-height:42px;border:1px solid #8b9081;border-radius:7px;padding:7px 9px;display:block;margin-top:5px;color:var(--ink);font:inherit}input:focus{outline:3px solid #bacfb8;border-color:var(--green)}output{display:block;color:var(--green);font-weight:700;margin-top:14px}.note{font-size:14px;color:var(--muted)}.zero{color:var(--muted)}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}.bar a{color:var(--green);font-weight:650;font-size:14px}.next{background:#eaf0e7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}.next p{margin:0;color:var(--muted)}.next a{display:inline-block;background:var(--green);color:white;font-weight:750;padding:11px 16px;border-radius:8px;text-decoration:none}.next a:hover,.next a:focus-visible{background:#274638}@media(max-width:570px){.grid{grid-template-columns:1fr 1fr}.card{padding:16px}} </style>
+<main class="wrap"><div class="bar"><p class="eyebrow">PARSHEET / FREE TOOL</p><a href="./">About ParSheet</a></div><h1>Know what to order before the busy shift.</h1><p class="lead">Set the stock you want by the next delivery. Add what you have and what’s already coming. ParSheet rounds the rest to full cases.</p>
+<p class="note">Example amounts below. Replace them with your own counts. Nothing is sent or saved.</p>
+<section class="card" aria-labelledby="milk"><h2 id="milk">Bread flour <small>(bags)</small></h2><div class="grid"><label>Target stock<input type="number" min="0" step="1" value="30"></label><label>On hand<input type="number" min="0" step="1" value="9"></label><label>Already coming<input type="number" min="0" step="1" value="6"></label><label>Units per case<input type="number" min="1" step="1" value="6"></label></div><output aria-live="polite"></output></section>
+<section class="card" aria-labelledby="cups"><h2 id="cups">Pastry boxes <small>(boxes)</small></h2><div class="grid"><label>Target stock<input type="number" min="0" step="1" value="450"></label><label>On hand<input type="number" min="0" step="1" value="270"></label><label>Already coming<input type="number" min="0" step="1" value="100"></label><label>Units per case<input type="number" min="1" step="1" value="100"></label></div><output aria-live="polite"></output></section>
+<p class="note">Use the same unit across each row. Only count deliveries expected before you need the items.</p><section class="card next" aria-labelledby="early"><div><h2 id="early">Want to plan the whole order?</h2><p>Get an email when ParSheet early access opens.</p></div><a href="./#waitlist">Join the optional waitlist</a></section></main>
+<script>
+for(const card of document.querySelectorAll('.card')){
+ const inputs=[...card.querySelectorAll('input')], out=card.querySelector('output');
+ function update(){
+  const n=inputs.map(x=>x.valueAsNumber);
+  if(inputs.some(x=>!x.checkValidity())||n.some(x=>!Number.isSafeInteger(x))){out.textContent='Enter whole numbers for all four amounts.';out.className='zero';return;}
+  const [target, onHand, inbound, pack]=n, shortage=Math.max(0,target-onHand-inbound), boxes=Math.ceil(shortage/pack);
+  out.className=boxes?'':'zero';
+  out.textContent=boxes ? `Order ${boxes} ${boxes===1?'case':'cases'} (${boxes*pack} units). ${shortage} units short before case rounding.` : 'No additional order needed for this target.';
+ }
+ inputs.forEach(i=>i.addEventListener('input',update));update();
+}
+</script></html>
